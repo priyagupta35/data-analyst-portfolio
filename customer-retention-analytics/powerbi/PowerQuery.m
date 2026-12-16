@@ -1,6 +1,6 @@
 let
     Source = Csv.Document(
-        File.Contents("C:\\YOUR_PROJECT_PATH\\data\\processed\\customers_clean.csv"),
+        File.Contents("C:/YOUR_PROJECT_PATH/data/processed/customers_clean.csv"),
         [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]
     ),
     PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
