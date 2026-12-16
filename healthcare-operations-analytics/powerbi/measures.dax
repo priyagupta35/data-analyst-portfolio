@@ -1,0 +1,7 @@
+Appointments = DISTINCTCOUNT(healthcare_appointments[appointment_id])
+No Shows = CALCULATE([Appointments], healthcare_appointments[no_show] = 1)
+Attended = CALCULATE([Appointments], healthcare_appointments[no_show] = 0)
+No-show Rate = DIVIDE([No Shows], [Appointments])
+Attendance Rate = DIVIDE([Attended], [Appointments])
+SMS Appointments = CALCULATE([Appointments], healthcare_appointments[sms_received] = 1)
+SMS Share = DIVIDE([SMS Appointments], [Appointments])
