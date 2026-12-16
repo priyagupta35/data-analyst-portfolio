@@ -47,13 +47,13 @@ def main() -> None:
     df = df[
         df["customer_id"].notna()
         & df["churn"].notna()
-        & df["tenure"].between(0, 120)
+        & df["tenure"].between(0, 72)
         & df["monthly_charges"].ge(0)
     ].copy()
     df["tenure_band"] = pd.cut(
-        df["tenure"], bins=[-1, 6, 12, 24, 48, 72, 120],
+        df["tenure"], bins=[-1, 6, 12, 24, 48, 72],
         labels=["0-6 months", "7-12 months", "13-24 months",
-                "25-48 months", "49-72 months", "73+ months"],
+                "25-48 months", "49-72 months"],
     ).astype("string")
     df["monthly_charge_exposure"] = df["monthly_charges"].where(df["churn"] == 1, 0)
     df["total_charges_missing"] = df["total_charges"].isna()
