@@ -1,14 +1,17 @@
-data/raw/*
-!data/raw/.gitkeep
-data/processed/*
-!data/processed/.gitkeep
-*.xlsx
-*.pbix
-*.csv
-*.parquet
-.env
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
 .venv/
 venv/
-__pycache__/
-.ipynb_checkpoints/
-Thumbs.db
+.env
+
+# Raw and generated analytics data
+**/data/raw/*
+**/data/processed/*
+**/outputs/*
+!**/outputs/.gitkeep
+
+# Power BI local artifacts
+*.pbix
+*.pbit
