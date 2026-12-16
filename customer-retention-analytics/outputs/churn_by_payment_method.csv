@@ -1,0 +1,5 @@
+PaymentMethod,customers,churned_customers,churn_rate
+Bank transfer (automatic),1544,258,0.1670984456
+Credit card (automatic),1522,232,0.1524310118
+Electronic check,2365,1071,0.4528541226
+Mailed check,1612,308,0.1910669975
