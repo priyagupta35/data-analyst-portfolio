@@ -1,0 +1,2 @@
+-- Preserve missing values for reporting. This view excludes impossible negative observations, while the quality query reports them.
+CREATE OR REPLACE VIEW retail_inventory.v_daily AS SELECT s.item_id,s.the_date,s.sold_qty,s.stock_qty,m.item_name,m.unit,m.min_stock,m.max_stock,m.order_qty,m.transport_qty,m.storage_cost,m.item_prio FROM retail_inventory.sales_data s JOIN retail_inventory.master_data m USING(item_id) WHERE s.sold_qty>=0 AND s.stock_qty>=0;

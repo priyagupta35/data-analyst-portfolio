@@ -1,0 +1,4 @@
+-- Q7 ABC by annualized unit consumption value. Cost proxy is storage_cost only if verified as monetary per-unit cost; otherwise use unit sales as a labelled proxy.
+WITH v AS(SELECT item_id,SUM(sold_qty) demand FROM retail_inventory.v_daily GROUP BY 1), r AS(SELECT item_id,demand,CASE WHEN demand>0 THEN demand*COALESCE(storage_cost,0) ELSE 0 END consumption_value FROM v JOIN retail_inventory.master_data USING(item_id)), c AS(SELECT *,SUM(consumption_value) OVER(ORDER BY consumption_value DESC)/NULLIF(SUM(consumption_value) OVER(),0) cumulative_share FROM r)
+SELECT *,CASE WHEN cumulative_share<=.8 THEN 'A' WHEN cumulative_share<=.95 THEN 'B' ELSE 'C' END abc_class FROM c ORDER BY consumption_value DESC;
+-- If storage_cost is a holding/storage charge rather than acquisition cost, replace value weighting with units or explicitly name the proxy.

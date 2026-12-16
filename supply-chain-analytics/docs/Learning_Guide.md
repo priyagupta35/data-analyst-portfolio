@@ -1,0 +1,3 @@
+# Learning guide
+
+Begin by verifying item/date grain and parsing the publisher's semicolon and decimal-comma format. Use SQL `GROUP BY` and Pandas `groupby` to compare monthly demand. Learn mean, sample standard deviation and coefficient of variation; CV is undefined for a zero mean. ABC is cumulative ranking and XYZ is variability grouping, both dependent on stated cutoffs. PivotTables help compare items and dates; Power Query makes CSV refresh repeatable. Reorder point is an assumption-driven planning formula here, not an observed KPI. Exercise: change scenario lead time from one to three days and explain which recommendation changes and why.

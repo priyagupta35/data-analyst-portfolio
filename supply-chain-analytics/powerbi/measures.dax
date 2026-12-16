@@ -1,0 +1,6 @@
+Units Sold = SUM(sales_data[sold_qty])
+Average Daily Units = AVERAGE(sales_data[sold_qty])
+Average Closing Stock = AVERAGE(sales_data[stock_qty])
+Low Shelf Stock Days = CALCULATE(COUNTROWS(sales_data), FILTER(sales_data, sales_data[stock_qty] < RELATED(master_data[min_stock])))
+Item Count = DISTINCTCOUNT(master_data[item_id])
+-- A confirmed stockout rate, inventory value, inventory turnover, DOH and supplier on-time rate are not supported by the selected source columns.

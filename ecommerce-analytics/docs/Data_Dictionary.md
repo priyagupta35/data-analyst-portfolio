@@ -1,0 +1,3 @@
+# Data dictionary and grain
+
+Source tables: `orders` (one row per order; order_id), `customers` (one row per order-scoped customer_id; customer_unique_id links repeat buyers), `order_items` (order_id + order_item_id; item price and freight), `order_payments` (order_id + payment_sequential; payment type/value), `products` (product_id and Portuguese category), `sellers` (seller_id/state), category translation (Portuguese-English lookup), optional reviews and geolocation. Orders link to customers by customer_id and to items/payments by order_id. Items link to products by product_id. Geolocation is many rows per postal prefix; aggregate it before any join. Lifecycle date nulls are expected for orders that did not reach that stage.

@@ -1,0 +1,3 @@
+# Excel workbook
+
+After running `src/prepare_data.py`, import `data/processed/order_mart.csv` and `item_analysis.csv` into Excel via Power Query. Convert each query output to a table. Build PivotTables by month/status, payment mix, state and category. Create KPI cells with `COUNTIFS`, `SUMIFS`, `XLOOKUP` for category names, and a documented `IF` for late/on-time classification. Use data validation for status filters, conditional formatting for late/negative exceptions, and a visible parameter cell for a what-if delivery grace period. Avoid saving the workbook to Git; include screenshots only after checking the numbers against Python.
