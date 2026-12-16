@@ -1,44 +1,62 @@
 # Healthcare Appointment Operations Analytics
 
 ## Business problem
-An outpatient clinic has a high rate of missed appointments. Missed visits waste clinical capacity, disrupt schedules and can delay access for other patients. This project analyzes appointment-level patterns to identify operational risk segments and practical scheduling interventions.
+An outpatient clinic has a high rate of missed appointments. Missed visits disrupt schedules and can delay access for other patients. This project analyzes appointment-level patterns to identify operational risk segments and inform scheduling experiments.
 
 ## Dataset
-**Medical Appointment No Shows** (Kaggle; originally collected in Brazil; approximately 110k appointments). Download the CSV from [Kaggle](https://www.kaggle.com/datasets/joniarroba/noshowappointments) and place it at `data/raw/KaggleV2-May-2016.csv`. Do not commit raw patient-level data.
+**Medical Appointment No Shows** — 110,527 source rows from the public Kaggle dataset ([source](https://www.kaggle.com/datasets/joniarroba/noshowappointments)). Download KaggleV2-May-2016.csv and place it at data/raw/KaggleV2-May-2016.csv. Raw and row-level patient data are intentionally excluded from this repository.
 
 ## Stack
 Python (pandas, NumPy, matplotlib), PostgreSQL, SQL, Excel and Power BI.
 
 ## Reproduce
-1. Create a virtual environment and install `requirements.txt`.
+1. Create a virtual environment and install requirements.txt.
 2. Download the dataset and place it at the path above.
-3. Run `python src/prepare_data.py`.
-4. Load `sql/schema.sql` into PostgreSQL, then run `sql/analysis.sql`.
-5. Import `data/processed/appointments_clean.csv` into Excel or Power BI.
-6. Follow `docs/dashboard_spec.md` for report pages and measures.
+3. Run python src/prepare_data.py.
+4. Run python src/analyze.py.
+5. Load sql/schema.sql into PostgreSQL, then execute sql/analysis.sql.
+6. Follow docs/dashboard_spec.md and use powerbi/measures.dax to build the report.
 
-## Analysis questions
-- What is the overall no-show rate, and how does it vary by weekday and appointment lead time?
-- Are SMS reminders associated with different attendance outcomes? This is association, not proof of causality.
-- Which age bands and neighbourhoods have higher no-show rates after checking sample sizes?
-- How much scheduled capacity is associated with missed visits?
-- Which operational interventions should be piloted and measured?
+## Computed findings
+The analysis retained **110,521 appointments** after excluding six records with invalid ages. There were no duplicate appointment IDs.
+
+| KPI / segment | Result |
+|---|---:|
+| Overall no-show rate | **20.19%** |
+| Show rate | 79.81% |
+| Unique patients | 62,296 |
+| Median booking lead time | 4 days |
+| No-show rate, same-day / negative lead-time group | 4.66% |
+| No-show rate, 31–60 days ahead | 34.15% |
+| No-show rate, SMS received | 27.58% |
+| No-show rate, no SMS recorded | 16.70% |
+
+Longer booking lead times are associated with higher no-show rates in several bands. The SMS groups also differ, but SMS assignment is not randomized; this result does **not** show that SMS reminders increase no-shows. Patient mix, scheduling practices and other confounders may explain the difference.
+
+### Charts
+![No-show rate by booking lead time](outputs/no_show_by_lead_time.svg)
+
+![No-show rate by weekday](outputs/no_show_by_weekday.svg)
+
+### Output tables
+- [KPI summary](outputs/kpi_summary.csv)
+- [No-show rate by lead-time band](outputs/no_show_by_lead_time.csv)
+- [No-show rate by weekday](outputs/no_show_by_weekday.csv)
+- [SMS comparison](outputs/no_show_by_sms.csv)
+- [Neighbourhood comparison (minimum 100 appointments)](outputs/no_show_by_neighbourhood_min100.csv)
+- [Analysis notes and limitations](outputs/analysis_notes.md)
 
 ## KPI definitions
-- **Appointments:** count of unique appointment IDs after duplicate checks.
-- **No-shows:** appointments where the source `No-show` value is `Yes`.
-- **No-show rate:** no-shows / valid appointments.
-- **Lead time:** calendar days between scheduled date and appointment date; negative values are flagged and excluded from lead-time segmentation.
-- **Missed-slot volume:** count of no-show appointments. Appointment duration is not supplied, so lost hours or financial loss must not be estimated without an explicit assumption.
+- **Appointments:** valid appointment rows after duplicate and age checks.
+- **No-show rate:** appointments where source No-show is Yes, divided by valid appointments.
+- **Lead time:** calendar-day difference between scheduled and appointment dates. Five negative lead-time records were flagged and retained; the published same-day/negative segment groups them with same-day bookings.
+- **Missed-slot volume:** count of no-show appointments. Appointment duration and clinic capacity are not supplied, so lost hours or financial loss are not estimated.
 
-## Data quality and interpretation
-The dataset is historical and observational. It does not provide appointment duration, clinic capacity, visit urgency, cancellation timestamps, clinician schedules or patient-reported reasons. SMS receipt is not randomized; do not claim reminders cause attendance. The source's `Handcap` field is retained as supplied and should not be interpreted as a precise clinical measure. Patient IDs are identifiers, not demographic attributes. Avoid exposing patient-level records in published reports.
+## Data quality and limitations
+Six records with ages outside 0–110 were excluded; five negative lead-time records were flagged. The dataset is historical and observational. It does not provide appointment duration, clinic capacity, visit urgency, cancellation timestamps, clinician schedules or patient-reported reasons. SMS receipt is not randomized, so comparisons are descriptive rather than causal. Neighbourhood rates should be interpreted with their appointment denominators. Do not expose patient-level records in published reports.
 
 ## Deliverables
-- Reproducible cleaning and feature engineering script.
+- Reproducible Python cleaning, feature engineering and analysis.
 - SQL schema and analysis queries.
-- Power BI dashboard specification and DAX measures.
-- Evidence-based findings to be added only after running the analysis on the downloaded data.
-
-## Current status
-Project structure and analytical definitions are provided. No numerical findings are claimed until the source file is processed and outputs are checked.
+- Power BI dashboard specification, Power Query template and DAX measures.
+- Computed aggregate tables, charts and documented interpretation.
