@@ -1,0 +1,9 @@
+metric,value
+appointments,110521
+unique_patients,62296
+no_show_rate,0.2019163779
+show_rate,0.7980836221
+mean_age,37.0856941215
+median_lead_days,4
+negative_lead_time_records,5
+sms_received_rate,0.3210340116
