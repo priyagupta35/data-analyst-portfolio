@@ -1,0 +1,8 @@
+Customers = DISTINCTCOUNT(subscription_customers[customer_id])
+Churned Customers = CALCULATE([Customers], subscription_customers[churn] = 1)
+Retained Customers = CALCULATE([Customers], subscription_customers[churn] = 0)
+Churn Rate = DIVIDE([Churned Customers], [Customers])
+Retention Rate = DIVIDE([Retained Customers], [Customers])
+Monthly Charge Exposure = SUM(subscription_customers[monthly_charge_exposure])
+Average Monthly Charge = AVERAGE(subscription_customers[monthly_charges])
+Average Tenure = AVERAGE(subscription_customers[tenure])
