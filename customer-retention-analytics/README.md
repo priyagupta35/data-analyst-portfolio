@@ -68,3 +68,8 @@ This is a historical, single-snapshot telecom dataset, not a longitudinal event 
 - SQL segmentation and churn exposure analysis.
 - Power BI dashboard specification, Power Query template and DAX.
 - Computed aggregate tables, charts and documented interpretation.
+
+
+## Dashboard preview
+
+Open the [interactive browser dashboard](dashboard/index.html) for a visual summary of the computed KPIs and segment comparisons. This is a lightweight HTML preview, not a native Power BI report. The repository also includes Power BI DAX measures, Power Query templates and dashboard specifications under `powerbi/` and `docs/`.
