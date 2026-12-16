@@ -60,3 +60,8 @@ Six records with ages outside 0–110 were excluded; five negative lead-time rec
 - SQL schema and analysis queries.
 - Power BI dashboard specification, Power Query template and DAX measures.
 - Computed aggregate tables, charts and documented interpretation.
+
+
+## Dashboard preview
+
+Open the [interactive browser dashboard](dashboard/index.html) for a visual summary of the computed KPIs and segment comparisons. This is a lightweight HTML preview, not a native Power BI report. The repository also includes Power BI DAX measures, Power Query templates and dashboard specifications under `powerbi/` and `docs/`.
